@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<network-security-config>
+    <!--
+      只存在于 debug 变体。交付的演示 APK 由 assembleDebug 打出。
+      Android 的网络安全配置不能按网段放行，所以这份调试配置对任意主机允许 HTTP，
+      才能填写模拟器 10.0.2.2 或现场的局域网 IP。
+      src/main 与 release 仍禁止明文，不能把 debug 包当作正式包分发。
+    -->
+    <base-config cleartextTrafficPermitted="true">
+        <trust-anchors>
+            <certificates src="system" />
+        </trust-anchors>
+    </base-config>
+</network-security-config>

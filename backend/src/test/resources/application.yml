@@ -1,0 +1,35 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:examreview;MODE=MySQL;DATABASE_TO_LOWER=TRUE;CASE_INSENSITIVE_IDENTIFIERS=TRUE;DB_CLOSE_DELAY=-1
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+  flyway:
+    enabled: true
+  autoconfigure:
+    exclude:
+      - org.springframework.boot.autoconfigure.data.redis.RedisAutoConfiguration
+      - org.springframework.boot.autoconfigure.data.redis.RedisRepositoriesAutoConfiguration
+
+app:
+  jwt:
+    secret: test-only-secret-test-only-secret-32
+    access-minutes: 30
+    refresh-days: 14
+  redis:
+    enabled: false
+  storage-dir: ${java.io.tmpdir}/exam-review-test-uploads
+  ai:
+    base-url: http://127.0.0.1:9
+    token: test-internal-token
+  admin:
+    username: admin
+    password: AdminPass123
+  worker:
+    enabled: false
+  db-type: h2
+  cors-origins: http://127.0.0.1:43123
+
+logging:
+  level:
+    root: WARN
