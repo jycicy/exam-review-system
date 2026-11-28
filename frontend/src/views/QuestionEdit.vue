@@ -2,6 +2,11 @@
   <section>
     <p class="kicker">{{ id ? "校正" : "录入" }}</p>
     <h1>{{ id ? "核对这道题" : "记下一道错题" }}</h1>
+    <div class="steps">
+      <span class="step" :class="stepClass(0)">填写</span>
+      <span class="step" :class="stepClass(1)">校正</span>
+      <span class="step" :class="stepClass(2)">确认</span>
+    </div>
     <el-skeleton v-if="loading" :rows="6" animated />
     <template v-else>
       <p v-if="error" class="note bad">{{ error }}</p>
@@ -16,6 +21,7 @@
           <label>相册<input type="file" accept="image/png,image/jpeg,image/webp" @change="onFile" /></label>
         </template>
       </div>
+      <div v-if="previewUrl" class="thumb"><img :src="previewUrl" alt="题目截图" /></div>
       <el-form label-position="top">
         <el-form-item label="场景">
           <el-select v-model="form.sceneId" style="width:100%" @change="loadPoints">
@@ -46,7 +52,7 @@
       </el-form>
       <div v-if="id" style="margin-top:8px">
         <h2>知识点</h2>
-        <el-checkbox-group v-model="selectedKnowledge">
+        <el-checkbox-group v-model="selectedKnowledge" class="tag-check">
           <el-checkbox v-for="point in points" :key="point.id" :value="point.id">{{ point.name }}</el-checkbox>
         </el-checkbox-group>
         <el-button style="margin-top:8px" @click="saveTags">保存标注</el-button>
@@ -54,7 +60,7 @@
         <el-button :loading="explaining" @click="explain">按知识库摘录</el-button>
         <p v-if="explanation" class="quote">{{ explanation.content }}</p>
         <p v-else class="empty">还没有讲解。</p>
-        <article v-for="cite in explanation?.citations || []" :key="cite.chromaId" class="rowline">
+        <article v-for="cite in explanation?.citations || []" :key="cite.chromaId" class="cite-card">
           <div><h3>{{ cite.documentTitle || "切片" }}</h3><p class="quote">{{ cite.quote }}</p></div>
         </article>
         <el-button @click="loadSimilar">同类题</el-button>
@@ -70,7 +76,7 @@
 </template>
 
 <script setup lang="ts">
-import { onMounted, reactive, ref } from "vue";
+import { computed, onMounted, reactive, ref } from "vue";
 import { useRoute, useRouter } from "vue-router";
 import type { UploadRequestOptions } from "element-plus";
 import { Camera, CameraResultType, CameraSource } from "@capacitor/camera";
@@ -92,8 +98,19 @@ const detail = ref<any>(null);
 const explanation = ref<any>(null);
 const similar = ref<any[]>([]);
 const similarLoaded = ref(false);
+const previewUrl = ref("");
 const form = reactive({ sceneId: "2", questionType: "SINGLE", stem: "", options: emptyOptions("SINGLE"), standardAnswer: "", userAnalysis: "" });
 const native = isNativeApp();
+const stepIndex = computed(() => {
+  if (!id.value) return 0;
+  if (detail.value?.status === "PENDING_CONFIRM") return 1;
+  return 2;
+});
+function stepClass(i: number) {
+  if (i < stepIndex.value) return "done";
+  if (i === stepIndex.value) return "on";
+  return "";
+}
 
 async function loadScenes() {
   scenes.value = await api(http.get("/api/scenes"));
@@ -206,6 +223,7 @@ async function pickImage(source: "camera" | "photos") {
       return;
     }
     const file = new File([bytes], `capture.${photo.format || "jpeg"}`, { type: mime });
+    previewUrl.value = URL.createObjectURL(file);
     await upload({ file } as UploadRequestOptions);
   } catch (err) {
     const text = err instanceof Error ? err.message : "";
@@ -220,6 +238,7 @@ async function pickImage(source: "camera" | "photos") {
 function onFile(event: Event) {
   const file = (event.target as HTMLInputElement).files?.[0];
   if (!file) return;
+  previewUrl.value = URL.createObjectURL(file);
   upload({ file } as UploadRequestOptions);
 }
 async function upload(options: UploadRequestOptions) {
