@@ -13,7 +13,7 @@
           <el-input v-model="serverUrl" size="large" placeholder="http://192.168.1.8:43121" />
         </el-form-item>
       </el-form>
-      <p v-if="native" class="meta">真机不要填 localhost。模拟器填 http://10.0.2.2:43121，真机填电脑的局域网地址。当前演示包允许 HTTP，正式包应使用 HTTPS。</p>
+      <p v-if="native" class="hint">真机不要填 localhost。模拟器填 http://10.0.2.2:43121，真机填电脑的局域网地址。当前演示包允许 HTTP，正式包应使用 HTTPS。</p>
       <p v-if="error" class="note bad">{{ error }}</p>
       <div class="actions">
         <el-button type="primary" native-type="submit" :loading="loading">登录</el-button>

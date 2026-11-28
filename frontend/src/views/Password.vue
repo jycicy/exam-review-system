@@ -10,6 +10,7 @@
         <el-form-item label="原口令"><el-input v-model="oldPassword" type="password" show-password size="large" /></el-form-item>
         <el-form-item label="新口令"><el-input v-model="newPassword" type="password" show-password size="large" /></el-form-item>
       </el-form>
+      <p class="hint">新口令至少 8 位，需要同时包含字母和数字。</p>
       <p v-if="error" class="note bad">{{ error }}</p>
       <div class="actions"><el-button type="primary" native-type="submit" :loading="loading">保存</el-button></div>
     </form>
