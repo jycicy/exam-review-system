@@ -8,7 +8,9 @@
     <form class="auth-panel" @submit.prevent="submit">
       <el-form label-position="top">
         <el-form-item label="用户名"><el-input v-model="username" size="large" /></el-form-item>
+        <p class="hint">用户名 3 到 32 位，只能使用字母、数字或下划线。</p>
         <el-form-item label="口令"><el-input v-model="password" type="password" show-password size="large" /></el-form-item>
+        <p class="hint">口令至少 8 位，需要同时包含字母和数字。</p>
         <el-form-item label="时区"><el-input v-model="timezone" size="large" /></el-form-item>
       </el-form>
       <p v-if="error" class="note bad">{{ error }}</p>

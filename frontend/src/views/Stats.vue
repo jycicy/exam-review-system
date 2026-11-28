@@ -1,13 +1,16 @@
 <template>
   <section>
     <p class="kicker">统计</p>
-    <h1>最近的学习</h1>
+    <h1>学情统计</h1>
+    <p class="lead">数据来自真实作答记录</p>
     <el-skeleton v-if="loading" :rows="5" animated />
     <p v-else-if="error" class="note bad">{{ error }}</p>
     <template v-else>
-      <div class="stat-line"><span>题目</span><strong>{{ overview?.questionTotal ?? 0 }}</strong></div>
-      <div class="stat-line"><span>已掌握</span><strong>{{ overview?.mastered ?? 0 }}</strong></div>
-      <div class="stat-line"><span>客观作答</span><strong>{{ overview?.objectiveCorrect ?? 0 }} / {{ overview?.objectiveAttempts ?? 0 }}</strong></div>
+      <div class="stat-grid">
+        <StatCard label="题目总数" :value="overview?.questionTotal ?? 0" />
+        <StatCard label="已掌握" :value="overview?.mastered ?? 0" tone="accent" />
+        <StatCard label="客观作答" :value="objectiveText" sub="正确 / 次数" />
+      </div>
       <h2>正确率趋势</h2>
       <div v-if="trend.length > 0" ref="trendChartEl" class="chart"></div>
       <EmptyState v-else title="还没有作答" hint="完成客观作答后，这里会画出 14 天正确率趋势。" />
@@ -19,13 +22,14 @@
 </template>
 
 <script setup lang="ts">
-import { nextTick, onBeforeUnmount, onMounted, ref } from "vue";
+import { computed, nextTick, onBeforeUnmount, onMounted, ref } from "vue";
 import * as echarts from "echarts/core";
 import { BarChart, LineChart } from "echarts/charts";
 import { GridComponent, TooltipComponent } from "echarts/components";
 import { CanvasRenderer } from "echarts/renderers";
 import { api, http, messageOf } from "../api";
 import EmptyState from "../components/EmptyState.vue";
+import StatCard from "../components/StatCard.vue";
 
 echarts.use([LineChart, BarChart, GridComponent, TooltipComponent, CanvasRenderer]);
 
@@ -36,6 +40,7 @@ const trend = ref<any[]>([]);
 const knowledge = ref<any[]>([]);
 const trendChartEl = ref<HTMLDivElement | null>(null);
 const knowledgeChartEl = ref<HTMLDivElement | null>(null);
+const objectiveText = computed(() => `${overview.value?.objectiveCorrect ?? 0} / ${overview.value?.objectiveAttempts ?? 0}`);
 let trendChart: ReturnType<typeof echarts.init> | null = null;
 let knowledgeChart: ReturnType<typeof echarts.init> | null = null;
 
@@ -61,7 +66,7 @@ function initCharts() {
         smooth: true,
         symbol: "circle",
         symbolSize: 6,
-        connectNulls: true,
+        connectNulls: false,
         lineStyle: { color: "#1f5c49", width: 2 },
         itemStyle: { color: "#1f5c49" },
         areaStyle: { color: { type: "linear", x: 0, y: 0, x2: 0, y2: 1, colorStops: [{ offset: 0, color: "rgba(31,92,73,0.25)" }, { offset: 1, color: "rgba(31,92,73,0.02)" }] } }

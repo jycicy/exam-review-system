@@ -29,14 +29,14 @@
         </el-upload>
         <p v-if="docs.length === 0" class="empty">还没有授权文档。扫描版 PDF 不支持。</p>
         <div v-for="doc in docs" :key="doc.id" class="rowline" style="align-items:flex-start">
-          <div>{{ doc.title }} · {{ doc.status }} · 切片 {{ doc.chunkCount }}</div>
+          <div>{{ doc.title }} · {{ statusLabel(doc.status) }} · 切片 {{ doc.chunkCount }}</div>
           <p class="muted">{{ doc.embeddingProvider || "尚未写入向量" }} {{ doc.errorMessage }}</p>
           <el-button @click="reindex(doc.id)">重建索引</el-button>
           <el-button type="danger" @click="removeDoc(doc.id)">删除并同步向量</el-button>
         </div>
         <h3>索引任务</h3>
         <p v-if="tasks.length === 0" class="empty">没有任务</p>
-        <div v-for="task in tasks" :key="task.id">{{ task.action }} · {{ task.status }} · {{ task.errorMessage }}</div>
+        <div v-for="task in tasks" :key="task.id">{{ task.action }} · {{ statusLabel(task.status) }} · {{ task.errorMessage }}</div>
       </el-tab-pane>
       <el-tab-pane label="审计" name="audit">
         <p v-if="audits.length === 0" class="empty">没有审计</p>
@@ -56,6 +56,7 @@
 import { onMounted, reactive, ref } from "vue";
 import type { UploadRequestOptions } from "element-plus";
 import { api, http, messageOf } from "../api";
+import { statusLabel } from "../labels";
 
 const loading = ref(true);
 const error = ref("");

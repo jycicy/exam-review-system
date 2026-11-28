@@ -1,6 +1,6 @@
 <template>
   <router-view v-if="plain" />
-  <div v-else class="shell">
+  <div v-else class="shell" :class="{ 'has-tabs': showTabs, 'has-dock': hasDock }">
     <aside class="rail">
       <div class="brand">
         <span class="mark">错</span>
@@ -16,14 +16,14 @@
       <router-link to="/notices"><el-icon class="glyph"><Bell /></el-icon>通知</router-link>
       <router-link v-if="session.isAdmin" to="/admin"><el-icon class="glyph"><Setting /></el-icon>管理</router-link>
       <div class="spacer"></div>
-      <button type="button" @click="leave">退出</button>
+      <button type="button" class="rail-exit" @click="leave">退出</button>
     </aside>
     <div class="stage">
       <header class="topbar">
         <strong>{{ session.user?.username }}</strong>
         <router-link to="/notices">通知</router-link>
       </header>
-      <main class="stage-main">
+      <main class="stage-main" :class="{ 'with-tabs': showTabs, 'with-dock': hasDock }">
         <AiBanner />
         <router-view />
       </main>
@@ -50,9 +50,12 @@ const router = useRouter();
 const session = useSession();
 const plain = computed(() => ["/login", "/register", "/password"].includes(route.path));
 const showTabs = computed(() => {
-  if (route.path === "/review" || route.path === "/admin") return false;
-  return !(route.path.startsWith("/questions/") && route.path !== "/questions/new");
+  const path = route.path;
+  if (path === "/review" || path === "/admin") return false;
+  if (path.startsWith("/questions/")) return false;
+  return true;
 });
+const hasDock = computed(() => route.path === "/review" || route.path.startsWith("/questions/"));
 
 async function leave() {
   await session.logout();
