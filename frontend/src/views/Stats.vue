@@ -1,6 +1,5 @@
 <template>
   <section>
-    <p class="kicker">统计</p>
     <h1>最近的学习</h1>
     <el-skeleton v-if="loading" :rows="5" animated />
     <p v-else-if="error" class="note bad">{{ error }}</p>
@@ -10,7 +9,9 @@
       <div class="stat-line"><span>客观作答</span><strong>{{ overview?.objectiveCorrect ?? 0 }} / {{ overview?.objectiveAttempts ?? 0 }}</strong></div>
       <h2>正确率趋势</h2>
       <div v-if="trend.length > 0" ref="trendChartEl" class="chart"></div>
-      <EmptyState v-else title="还没有作答" hint="完成客观作答后，这里会画出 14 天正确率趋势。" />
+      <EmptyState v-else title="还没有作答" hint="完成客观作答后，这里会画出 14 天正确率趋势。">
+        <el-button @click="$router.push('/review')">去答题</el-button>
+      </EmptyState>
       <h2>知识点</h2>
       <div v-if="knowledge.length > 0" ref="knowledgeChartEl" class="chart"></div>
       <EmptyState v-else title="还没有知识点分布" hint="标注知识点并完成客观作答后，这里才有分布。" />

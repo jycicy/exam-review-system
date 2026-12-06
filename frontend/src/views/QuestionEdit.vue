@@ -1,6 +1,5 @@
 <template>
   <section>
-    <p class="kicker">{{ id ? "校正" : "录入" }}</p>
     <h1>{{ id ? "核对这道题" : "记下一道错题" }}</h1>
     <div class="steps">
       <span class="step" :class="stepClass(0)">填写</span>
@@ -11,7 +10,7 @@
     <template v-else>
       <p v-if="error" class="note bad">{{ error }}</p>
       <p v-if="detail?.parseNote" class="note">{{ detail.parseNote }}</p>
-      <div v-if="!id" class="file-row" style="margin:16px 0">
+      <div v-if="!id" class="file-row my-16">
         <template v-if="native">
           <button type="button" @click="pickImage('camera')">拍照</button>
           <button type="button" @click="pickImage('photos')">相册</button>
@@ -24,7 +23,7 @@
       <div v-if="previewUrl" class="thumb"><img :src="previewUrl" alt="题目截图" /></div>
       <el-form label-position="top">
         <el-form-item label="场景">
-          <el-select v-model="form.sceneId" style="width:100%" @change="loadPoints">
+          <el-select v-model="form.sceneId" class="w-full" @change="loadPoints">
             <el-option v-for="scene in scenes" :key="scene.id" :label="scene.name" :value="scene.id" />
           </el-select>
         </el-form-item>
@@ -37,7 +36,7 @@
         </el-form-item>
         <el-form-item label="题干"><el-input v-model="form.stem" type="textarea" :rows="4" /></el-form-item>
         <el-form-item v-if="form.questionType !== 'JUDGE'" label="选项">
-          <div v-for="(option, index) in form.options" :key="index" style="display:grid;grid-template-columns:64px 1fr;gap:8px;margin-bottom:8px">
+          <div v-for="(option, index) in form.options" :key="index" class="option-row">
             <el-input v-model="option.key" />
             <el-input v-model="option.text" />
           </div>
@@ -50,12 +49,12 @@
         </el-form-item>
         <el-form-item label="我的分析"><el-input v-model="form.userAnalysis" type="textarea" :rows="3" /></el-form-item>
       </el-form>
-      <div v-if="id" style="margin-top:8px">
+      <div v-if="id" class="mt-8">
         <h2>知识点</h2>
         <el-checkbox-group v-model="selectedKnowledge" class="tag-check">
           <el-checkbox v-for="point in points" :key="point.id" :value="point.id">{{ point.name }}</el-checkbox>
         </el-checkbox-group>
-        <el-button style="margin-top:8px" @click="saveTags">保存标注</el-button>
+        <el-button class="mt-8" @click="saveTags">保存标注</el-button>
         <h2>讲解</h2>
         <el-button :loading="explaining" @click="explain">按知识库摘录</el-button>
         <p v-if="explanation" class="quote">{{ explanation.content }}</p>
@@ -63,9 +62,9 @@
         <article v-for="cite in explanation?.citations || []" :key="cite.chromaId" class="cite-card">
           <div><h3>{{ cite.documentTitle || "切片" }}</h3><p class="quote">{{ cite.quote }}</p></div>
         </article>
-        <el-button @click="loadSimilar">同类题</el-button>
+        <el-button class="mt-12" @click="loadSimilar">同类题</el-button>
         <p v-if="similarLoaded && similar.length === 0" class="empty">没有可推荐的同类题。</p>
-        <p v-for="item in similar" :key="item.source + item.id" class="meta">{{ item.source === "BANK" ? "题库" : "我的题" }} · {{ item.stem }}</p>
+        <p v-for="item in similar" :key="item.source + item.id" class="meta meta-row mt-8"><span>{{ item.source === "BANK" ? "题库" : "我的题" }}</span><span>{{ item.stem }}</span></p>
       </div>
     </template>
     <div class="actions">

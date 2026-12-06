@@ -1,7 +1,6 @@
 <template>
   <div class="auth">
     <div>
-      <p class="kicker">备考错题</p>
       <h1>把错过的题，按记得的节奏再遇见。</h1>
       <p class="lead">英语客观题。没有配置生成模型时，页面会直接说明，不会假装已经识别成功。</p>
     </div>
@@ -18,7 +17,7 @@
       <div class="actions">
         <el-button type="primary" native-type="submit" :loading="loading">登录</el-button>
       </div>
-      <p class="lead" style="margin-top:16px">还没有账号？<router-link to="/register">注册</router-link></p>
+      <p class="lead auth-switch">还没有账号？<router-link to="/register">注册</router-link></p>
     </form>
   </div>
 </template>

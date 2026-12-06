@@ -1,26 +1,25 @@
 <template>
   <section>
-    <p class="kicker">我的</p>
-    <h1>{{ session.user?.username }}</h1>
+    <h1 class="break-head">{{ session.user?.username }}</h1>
     <p class="lead">时区 {{ timezone }}。注册后不能改，避免换时区重复计分。</p>
     <p v-if="error" class="note bad">{{ error }}</p>
     <p v-if="serverMessage" class="note">{{ serverMessage }}</p>
-    <el-form v-if="native" label-position="top" style="margin-top:18px" @submit.prevent="saveServer">
+    <el-form v-if="native" label-position="top" class="mt-16" @submit.prevent="saveServer">
       <el-form-item label="服务器地址">
         <el-input v-model="serverUrl" placeholder="http://192.168.1.8:43121" />
       </el-form-item>
       <p class="meta">手机上的 localhost 是手机自己，不是电脑。模拟器用 10.0.2.2，真机用电脑的局域网地址。模型密钥只放在服务器上。</p>
       <el-button type="primary" native-type="submit" :loading="checking">保存并测试连接</el-button>
     </el-form>
-    <el-form label-position="top" style="margin-top:18px">
+    <el-form label-position="top" class="mt-16">
       <el-form-item label="当前场景">
-        <el-select v-model="sceneId" style="width:100%">
+        <el-select v-model="sceneId" class="w-full">
           <el-option v-for="scene in scenes" :key="scene.id" :label="scene.name" :value="scene.id" />
         </el-select>
       </el-form-item>
       <el-button type="primary" @click="save">保存场景</el-button>
     </el-form>
-    <div class="stack" style="margin-top:22px">
+    <div class="mt-24">
       <router-link class="rowline" to="/plan"><span>复习计划</span><span class="meta">打开</span></router-link>
       <router-link class="rowline" to="/archive"><span>掌握归档</span><span class="meta">打开</span></router-link>
       <router-link class="rowline" to="/notices"><span>通知</span><span class="meta">打开</span></router-link>
@@ -84,3 +83,7 @@ async function save() {
 }
 onMounted(async () => { scenes.value = await api(http.get("/api/scenes")); });
 </script>
+
+<style scoped>
+.break-head { overflow-wrap: break-word; min-width: 0; }
+</style>

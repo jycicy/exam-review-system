@@ -17,6 +17,8 @@ const kind = ref("");
 onMounted(async () => {
   try {
     const status = await api<{ llmMode: string; embeddingMode: string; embeddingSemantic: boolean; message: string }>(http.get("/api/system/status"));
+    // Healthy state stays off screen; only demo / unconfigured / degraded states announce themselves.
+    if (status.llmMode === "real" && status.embeddingSemantic) return;
     title.value = aiHeadline(status);
     text.value = status.message;
     kind.value = status.llmMode === "real" ? "plain" : "";

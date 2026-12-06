@@ -1,7 +1,6 @@
 <template>
   <div class="auth">
     <div>
-      <p class="kicker">注册</p>
       <h1>建立一个只属于你的错题本。</h1>
       <p class="lead">时区在注册时确定，之后不能修改，避免换时区重复计分。</p>
     </div>
@@ -13,7 +12,7 @@
       </el-form>
       <p v-if="error" class="note bad">{{ error }}</p>
       <div class="actions"><el-button type="primary" native-type="submit" :loading="loading">注册并进入</el-button></div>
-      <p class="lead" style="margin-top:16px">已有账号？<router-link to="/login">登录</router-link></p>
+      <p class="lead auth-switch">已有账号？<router-link to="/login">登录</router-link></p>
     </form>
   </div>
 </template>

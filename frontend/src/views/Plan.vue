@@ -5,8 +5,15 @@
     <el-alert v-if="error" :title="error" type="error" :closable="false" />
     <el-empty v-if="!loading && items.length === 0" description="还没有计划" />
     <div v-for="item in items" :key="item.id" class="rowline">
-      <div>到期 {{ item.dueOn }} · 间隔 {{ item.intervalDays }} 天 · 简易度 {{ item.easeFactor }}</div>
-      <div class="muted">状态 {{ item.status }} <span v-if="item.archived">· 已归档，记录仍保留</span></div>
+      <p class="meta meta-row row-main">
+        <span>到期 <strong>{{ item.dueOn }}</strong></span>
+        <span>间隔 <strong>{{ item.intervalDays }} 天</strong></span>
+        <span>简易度 <strong>{{ item.easeFactor }}</strong></span>
+      </p>
+      <p class="meta meta-row">
+        <span>状态 {{ item.status }}</span>
+        <span v-if="item.archived">已归档，记录仍保留</span>
+      </p>
     </div>
   </div>
 </template>

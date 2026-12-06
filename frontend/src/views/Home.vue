@@ -1,18 +1,34 @@
 <template>
   <section>
-    <el-skeleton v-if="loading" :rows="4" animated />
+    <el-skeleton v-if="loading" animated>
+      <template #template>
+        <div class="skel-hero">
+          <div class="skel-hero-main">
+            <el-skeleton-item variant="rect" class="skel-num" />
+            <el-skeleton-item variant="text" class="skel-line" />
+          </div>
+          <el-skeleton-item variant="circle" class="skel-ring" />
+        </div>
+        <div class="stat-grid">
+          <el-skeleton-item variant="rect" class="skel-card" />
+          <el-skeleton-item variant="rect" class="skel-card" />
+        </div>
+        <el-skeleton-item variant="rect" class="skel-action" />
+      </template>
+    </el-skeleton>
     <template v-else>
-      <p class="kicker">今日</p>
       <div class="hero-row">
-        <div>
+        <div class="hero-main">
           <p class="hero-num">{{ overview?.dueToday ?? 0 }}</p>
           <h1>道题到期</h1>
-          <p class="lead">待确认 {{ overview?.pendingConfirm ?? 0 }} · 已确认 {{ overview?.confirmed ?? 0 }}</p>
+          <p class="meta meta-row">
+            <span>待确认 <strong>{{ overview?.pendingConfirm ?? 0 }}</strong></span>
+            <span>已确认 <strong>{{ overview?.confirmed ?? 0 }}</strong></span>
+          </p>
         </div>
         <ProgressRing :value="overview?.mastered ?? 0" :total="overview?.questionTotal ?? 0" :size="112" />
       </div>
       <div class="stat-grid">
-        <StatCard label="待确认" :value="overview?.pendingConfirm ?? 0" tone="muted" />
         <StatCard label="已掌握" :value="overview?.mastered ?? 0" tone="accent" />
         <StatCard label="客观正确率" :value="accuracy" sub="客观作答" />
       </div>

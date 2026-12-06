@@ -1,7 +1,6 @@
 <template>
   <div class="auth">
     <div>
-      <p class="kicker">口令</p>
       <h1>先换掉初始口令。</h1>
       <p class="lead">至少 8 位，同时包含字母和数字。</p>
     </div>

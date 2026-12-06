@@ -1,12 +1,12 @@
 <template>
   <div v-loading="loading">
-    <div class="row-actions" style="justify-content:space-between"><h1>通知</h1><el-button @click="readAll">全部已读</el-button></div>
+    <div class="page-head"><h1>通知</h1><el-button @click="readAll">全部已读</el-button></div>
     <el-alert v-if="error" :title="error" type="error" :closable="false" />
     <el-empty v-if="!loading && items.length === 0" description="没有通知" />
-    <div v-for="item in items" :key="item.id" class="rowline" @click="read(item)">
-      <strong>{{ item.title }}</strong>
-      <span v-if="!item.read" class="muted"> · 未读</span>
-      <p>{{ item.body }}</p>
+    <div v-for="item in items" :key="item.id" class="rowline" tabindex="0" @click="read(item)" @keydown.enter="read(item)">
+      <strong class="row-title">{{ item.title }}</strong>
+      <span v-if="!item.read" class="pill">未读</span>
+      <p class="notice-body">{{ item.body }}</p>
     </div>
   </div>
 </template>

@@ -16,9 +16,9 @@ defineProps<{ title: string; hint?: string }>();
 </script>
 
 <style scoped>
-.empty-state { text-align: center; padding: 36px 16px; color: var(--muted); }
-.empty-icon { color: var(--accent); opacity: 0.7; margin-bottom: 10px; }
-.empty-title { margin: 0; font-size: 15px; color: var(--ink); }
-.empty-hint { margin: 6px 0 0; font-size: 13px; }
+.empty-state { text-align: center; padding: 40px 16px; color: var(--muted); }
+.empty-icon { color: var(--muted); margin-bottom: 12px; }
+.empty-title { margin: 0; font-size: var(--text-md); font-weight: 600; color: var(--ink); }
+.empty-hint { margin: 8px 0 0; font-size: var(--text-sm); line-height: 1.6; }
 .empty-action { margin-top: 16px; }
 </style>

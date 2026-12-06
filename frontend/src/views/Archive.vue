@@ -3,10 +3,12 @@
     <h1>掌握归档</h1>
     <p class="muted">归档只改变状态，不删除题目和作答。</p>
     <el-alert v-if="error" :title="error" type="error" :closable="false" />
-    <el-empty v-if="!loading && items.length === 0" description="还没有掌握归档" />
+    <el-empty v-if="!loading && items.length === 0" description="还没有掌握归档">
+      <el-button @click="$router.push('/review')">去复习</el-button>
+    </el-empty>
     <div v-for="item in items" :key="item.id" class="rowline">
-      <div>{{ item.stem }}</div>
-      <el-button style="margin-top:8px" @click="restore(item)">恢复到复习</el-button>
+      <div class="row-main">{{ item.stem }}</div>
+      <el-button @click="restore(item)">恢复到复习</el-button>
     </div>
   </div>
 </template>

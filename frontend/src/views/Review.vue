@@ -2,11 +2,12 @@
   <section class="focus">
     <el-skeleton v-if="loading" :rows="6" animated />
     <p v-else-if="error" class="note bad">{{ error }}</p>
-    <EmptyState v-else-if="items.length === 0" title="今天没有到期的题" hint="确认错题并生成计划后，会出现在这里。" />
+    <EmptyState v-else-if="items.length === 0" title="今天没有到期的题" hint="确认错题并生成计划后，会出现在这里。">
+      <el-button @click="$router.push('/plan')">查看复习计划</el-button>
+    </EmptyState>
     <template v-else-if="current">
-      <p class="kicker">答题</p>
-      <h1 style="font-size:26px">{{ current.stem }}</h1>
-      <div style="margin-top:18px">
+      <h1 class="stem">{{ current.stem }}</h1>
+      <div class="choice-list">
         <button
           v-for="option in current.options"
           :key="option.key"
@@ -14,9 +15,9 @@
           class="choice"
           :class="{ on: picked(option.key) }"
           @click="toggle(option.key)"
-        ><span v-if="picked(option.key)" class="choice-check">✓</span>{{ option.key }}　{{ option.text }}</button>
+        ><span class="choice-key">{{ option.key }}</span><span class="choice-text">{{ option.text }}</span><span v-if="picked(option.key)" class="choice-check">✓</span></button>
       </div>
-      <label class="meta" style="display:flex;gap:8px;align-items:center;min-height:44px">
+      <label class="meta hint-row">
         <el-checkbox v-model="hintUsed">这次看过提示或讲解</el-checkbox>
       </label>
       <p v-if="result" class="note" :class="result.correct === 0 ? 'bad' : 'plain'">
@@ -125,7 +126,3 @@ function submitObjective(rating: string) {
 function submitSelf(rating: string) { submit("SELF", undefined, rating); }
 onMounted(load);
 </script>
-
-<style scoped>
-.choice-check { color: var(--accent); font-weight: 700; }
-</style>

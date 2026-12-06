@@ -21,7 +21,7 @@
     <div class="stage">
       <header class="topbar">
         <strong>{{ session.user?.username }}</strong>
-        <router-link to="/notices">通知</router-link>
+        <router-link class="topbar-notice" to="/notices">通知</router-link>
       </header>
       <main class="stage-main">
         <AiBanner />

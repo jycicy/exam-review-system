@@ -1,18 +1,24 @@
 <template>
   <section>
-    <div class="rowline" style="border:0;padding-top:0">
-      <div>
-        <p class="kicker">错题</p>
-        <h1>全部记录</h1>
-      </div>
+    <div class="page-head">
+      <h1>全部记录</h1>
     </div>
-    <el-input v-model="keyword" placeholder="搜索题干" clearable style="margin-bottom:4px" />
+    <el-input v-model="keyword" placeholder="搜索题干" clearable />
     <div class="chip-row">
       <button v-for="opt in statusOptions" :key="opt.value" type="button" class="chip" :class="{ on: statusFilter === opt.value }" @click="statusFilter = opt.value">{{ opt.label }}</button>
     </div>
-    <el-skeleton v-if="loading" :rows="5" animated />
+    <el-skeleton v-if="loading" animated>
+      <template #template>
+        <el-skeleton-item variant="rect" class="skel-qcard" />
+        <el-skeleton-item variant="rect" class="skel-qcard" />
+        <el-skeleton-item variant="rect" class="skel-qcard" />
+      </template>
+    </el-skeleton>
     <p v-else-if="error" class="note bad">{{ error }}</p>
-    <EmptyState v-else-if="filtered.length === 0" :title="emptyTitle" :hint="emptyHint" />
+    <EmptyState v-else-if="filtered.length === 0" :title="emptyTitle" :hint="emptyHint">
+      <el-button v-if="items.length === 0" type="primary" @click="$router.push('/questions/new')">录入一道错题</el-button>
+      <el-button v-else @click="keyword = ''; statusFilter = 'ALL'">清除筛选</el-button>
+    </EmptyState>
     <div v-else class="stack">
       <QuestionCard v-for="item in filtered" :key="item.id" :item="item" @open="openItem" />
     </div>
